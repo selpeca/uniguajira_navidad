@@ -6,8 +6,7 @@
     <title>Abraza la Navidad con Uniguajira</title>
     <style>
       @media only screen and (max-width: 480px) {
-        .franja      { padding: 4px 13% 10px 13% !important; height: auto !important; }
-        .franja-nom,
+        .franja      { padding: 4px 7% 10px 7% !important; }
         .franja-txt  { font-size: 15px !important; line-height: 19px !important; }
       }
     </style>
@@ -45,27 +44,26 @@
               </td>
             </tr>
 
-            <!-- 2. Franja personalizada: texto HTML sobre el fondo verde del regalo -->
+            <!-- 2. Franja personalizada: texto HTML sobre el fondo verde del regalo.
+                 Pensada para funcionar SIN media queries (Outlook iOS/Android las ignoran):
+                 el fondo usa "cover" (nunca se deforma) y el texto va sobre una placa
+                 verde semitransparente para que se lea aunque crezca la franja. -->
             <tr>
-              <td class="franja" align="center" valign="middle" bgcolor="#1f3f2c"
+              <td class="franja" align="center" valign="middle" bgcolor="#1f3f2c" height="144"
                   background="<?= imgBase ?>medio.jpg"
-                  style="background-color:#1f3f2c; background-image:url('<?= imgBase ?>medio.jpg'); background-repeat:no-repeat; background-position:center center; background-size:100% 100%; padding:6px 15% 16px 15%; height:122px; font-family:'Poppins', 'Montserrat', 'Segoe UI', Arial, Helvetica, sans-serif; color:#fff3d7; text-align:center;">
+                  style="background-color:#1f3f2c; background-image:url('<?= imgBase ?>medio.jpg'); background-repeat:no-repeat; background-position:center top; background-size:cover; padding:2px 9% 6px 9%;">
 
-                <div class="franja-nom" style="font-size:21px; line-height:26px; font-weight:bold; color:#fff3d7;">
-                  <?= nombreFuncionario ?>
-                </div>
-
-                <div class="franja-txt" style="font-size:21px; line-height:26px; color:#fff3d7; padding-top:6px;">
-                  Mi nombre es
-                </div>
-
-                <div class="franja-nom" style="font-size:21px; line-height:26px; font-weight:bold; color:#fff3d7;">
-                  <?= nombreNino ?>
-                </div>
-
-                <div class="franja-txt" style="font-size:21px; line-height:26px; color:#fff3d7;">
-                  Soy <?= descripcion ?> y hago parte de la comunidad <strong><?= comunidad ?></strong>.
-                </div>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td align="center" bgcolor="#1f3f2c"
+                        style="background-color:rgba(24,52,36,0.78); border-radius:14px; padding:7px 14px 9px 14px; font-family:'Poppins', 'Montserrat', 'Segoe UI', Arial, Helvetica, sans-serif; color:#fff3d7; text-align:center; font-size:16px; line-height:19px;">
+                      <span class="franja-txt" style="font-size:16px; line-height:19px; font-weight:bold; color:#fff3d7;"><?= nombreFuncionario ?></span><br>
+                      <span class="franja-txt" style="font-size:16px; line-height:19px; color:#fff3d7;">Mi nombre es</span><br>
+                      <span class="franja-txt" style="font-size:16px; line-height:19px; font-weight:bold; color:#fff3d7;"><?= nombreNino ?></span><br>
+                      <span class="franja-txt" style="font-size:16px; line-height:19px; color:#fff3d7;">Soy <?= descripcion ?> y hago parte de la comunidad <strong><?= comunidad ?></strong>.</span>
+                    </td>
+                  </tr>
+                </table>
 
               </td>
             </tr>
@@ -74,7 +72,7 @@
             <tr>
               <td style="padding:0; line-height:0; font-size:0;">
                 <img src="<?= imgBase ?>abajo.jpg" width="600"
-                     alt="¡Hoy te invito a donar un regalo y despertar una sonrisa! Fecha límite: 30 de noviembre. Puntos de entrega: Dirección de Extensión y Proyección Social, Bloque Administrativo B Cristóbal Fonseca Siosi; Emisora institucional Uniguajira Estéreo, Calle 8 # 10-140."
+                     alt="¡Hoy te invito a donar un regalo y despertar una sonrisa! Fecha límite: 4 de diciembre. Puntos de entrega: Dirección de Extensión y Proyección Social, Bloque Administrativo B Cristóbal Fonseca Siosi; Emisora institucional Uniguajira Estéreo, Calle 8 # 10-140."
                      style="display:block; width:100%; max-width:600px; height:auto; border:0;">
               </td>
             </tr>

@@ -6,13 +6,12 @@ const CONFIG = {
   asunto: "Abraza la Navidad con Uniguajira: hoy te invito a donar un regalo",
   asuntoGenerico: "Abraza la Navidad con Uniguajira: te invitamos a donar un regalo",
   prefijoRecordatorio: "Recordatorio: ",
-  // Las fechas ya están en las imágenes (abajo.jpg / abajo_generico.jpg);
-  // aquí solo se usan para la versión en texto plano
-  fechaLimite: "30 de noviembre de 2026",          // con niño asignado
-  fechaLimiteGenerico: "4 de diciembre de 2026",   // sin niño asignado (por rango de edad)
+  // La fecha ya está en la imagen abajo.jpg (la misma para ambos tipos);
+  // aquí solo se usa para la versión en texto plano
+  fechaLimite: "4 de diciembre de 2026",
   lugarEntrega: "Dirección de Extensión y Proyección Social (Bloque Administrativo B Cristóbal Fonseca Siosi) " +
                 "o Emisora institucional Uniguajira Estéreo (Calle 8 # 10-140)",
-  // Carpeta pública con los cortes del diseño (arriba.jpg, medio.jpg, abajo.jpg, abajo_generico.jpg)
+  // Carpeta pública con los cortes del diseño (arriba.jpg, medio.jpg, abajo.jpg)
   imgBase: "https://raw.githubusercontent.com/selpeca/uniguajira_navidad/main/img/2026/",
   colEnvio: 9,                  // Columna I: Fecha último envío (o error)
   tiempoMaximoMs: 5 * 60 * 1000 // Se detiene antes del límite de 6 min de Apps Script
@@ -186,7 +185,7 @@ function procesarEnvio(sheet, row, rowNumber, esRecordatorio) {
       "¡Hola, " + funcionario + "!\n\n" +
       "En esta ocasión, te invitamos a donar un regalo pensado especialmente para " + regalo + ".\n" +
       "¡Hoy te invito a donar un regalo y despertar una sonrisa!\n\n" +
-      "Fecha límite de entrega: " + CONFIG.fechaLimiteGenerico + "\n";
+      "Fecha límite de entrega: " + CONFIG.fechaLimite + "\n";
   }
 
   template.imgBase           = CONFIG.imgBase;

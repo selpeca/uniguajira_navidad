@@ -60,7 +60,7 @@ Los datos pueden venir en MAYÚSCULAS: el script los formatea antes de enviarlos
 
 | Tipo | Cómo se reconoce | Plantilla | Mensaje | Fecha límite |
 |---|---|---|---|---|
-| Con niño asignado | EDAD (C) con dato | `template.html` | "Mi nombre es *[niño]*. Soy una niña de 1 año y hago parte de la comunidad…" | 30 de noviembre |
+| Con niño asignado | EDAD (C) con dato | `template.html` | "Mi nombre es *[niño]*. Soy una niña de 1 año y hago parte de la comunidad…" | 4 de diciembre |
 | Sin niño asignado | EDAD (C) vacía y rango en NIÑO/A (B) | `template_generico.html` | "En esta ocasión, te invitamos a donar un regalo pensado especialmente para un niño de 1 a 3 años." | 4 de diciembre |
 
 Si B y C están vacías, no se envía y en la columna I queda `SIN NIÑO NI RANGO DE EDAD`.
@@ -76,8 +76,7 @@ Si B y C están vacías, no se envía y en la columna I queda `SIN NIÑO NI RANG
 | `template_generico.html` | Invitación **sin niño asignado**: se dona para un rango de edad (columna EDAD vacía) |
 | `img/2026/arriba.jpg` | Corte superior del diseño (logos, foto, título, moño, "¡Hola!") |
 | `img/2026/medio.jpg` | Fondo de la franja personalizada (verde del regalo) |
-| `img/2026/abajo.jpg` | Corte inferior (llamado a donar, fecha límite 30 de noviembre, puntos de entrega) |
-| `img/2026/abajo_generico.jpg` | Igual a `abajo.jpg`, pero con fecha límite 4 de diciembre (para `template_generico.html`) |
+| `img/2026/abajo.jpg` | Corte inferior (llamado a donar, fecha límite, puntos de entrega). Lo usan ambas plantillas. La fecha del diseño original (30 de noviembre) se cambió a 4 de diciembre con `tools/generar_abajo_fecha.py` |
 | `tools/generar_abajo_fecha.py` | Genera una versión de `abajo.jpg` con otra fecha límite |
 | `template_agradecimiento.html` | Correo de agradecimiento (diseño 2025; actualizarlo antes de usarlo) |
 | `REGALA-SONRISAS.jpg`, `evidencias.jpg` | Imágenes de 2025 (invitación y agradecimiento) |
@@ -93,7 +92,7 @@ const CONFIG = {
   hoja: "Base de datos",
   asunto: "Abraza la Navidad con Uniguajira: hoy te invito a donar un regalo",
   remitente: "Dirección de Extensión y Proyección Social",
-  fechaLimite: "30 de noviembre de 2026",       // solo para la versión en texto plano
+  fechaLimite: "4 de diciembre de 2026",        // solo para la versión en texto plano
   lugarEntrega: "…",                            // solo para la versión en texto plano
   imgBase: "https://raw.githubusercontent.com/selpeca/uniguajira_navidad/main/img/2026/",
   colEnvio: 9,                                  // columna I
@@ -208,5 +207,5 @@ Reglas del envío masivo:
 
 - `template_agradecimiento.html` sigue con el diseño y los textos de 2025.
 - La fecha de la columna I no vence para las invitaciones; los recordatorios se lanzan a mano desde el menú.
-- Si cambia una fecha límite, hay que regenerar la imagen inferior: `python3 tools/generar_abajo_fecha.py diseno_sin_textos.png "4 de diciembre" img/2026/abajo_generico.jpg`.
+- Si cambia una fecha límite, hay que regenerar la imagen inferior: `python3 tools/generar_abajo_fecha.py diseno_sin_textos.png "4 de diciembre" img/2026/abajo.jpg`.
 - El repositorio cambió de nombre (`uniguajira_navidad_2025` → `uniguajira_navidad`). Verificar que `CONFIG.imgBase` use el nombre vigente.
