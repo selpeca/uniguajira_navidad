@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abraza la Navidad con Uniguajira</title>
+    <style>
+      @media only screen and (max-width: 480px) {
+        .franja      { padding: 4px 7% 10px 7% !important; }
+        .franja-txt  { font-size: 15px !important; line-height: 19px !important; }
+      }
+    </style>
+  </head>
+
+  <!--
+    PLANTILLA GENÉRICA: funcionarios SIN niño asignado (columna EDAD vacía; en NIÑO/A va el rango, ej. "Niño de 1 a 3 años").
+    Usa img/2026/abajo_generico.jpg (fecha límite 4 de diciembre). Variables: imgBase, nombreFuncionario, regalo.
+
+    Campaña Navidad 2026 – diseño de Comunicaciones (Canva "Plantilla campaña navidad 2026", 1080x1500)
+    cortado en 3 partes:
+      img/2026/arriba.jpg  (0–840 px)    logos, foto, título, moño y "¡Hola!"
+      img/2026/medio.jpg   (840–1100 px) fondo verde del regalo -> aquí va el texto personalizado
+      img/2026/abajo.jpg   (1100–1500 px) llamado a donar, fecha límite y puntos de entrega
+    (Plantilla con niño asignado: template.html)
+  -->
+
+  <body style="margin:0; padding:0; background:#ededed; -webkit-text-size-adjust:none; text-size-adjust:none;">
+
+    <!-- Preheader -->
+    <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; color:#ededed; line-height:1px;">
+      Te invitamos a donar un regalo pensado especialmente para <?= regalo ?>.
+    </div>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ededed;">
+      <tr>
+        <td align="center" style="padding:20px 0;">
+
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"
+                 style="width:100%; max-width:600px; background:#2a1a12;">
+
+            <!-- 1. Parte superior del diseño -->
+            <tr>
+              <td style="padding:0; line-height:0; font-size:0;">
+                <img src="<?= imgBase ?>arriba.jpg" width="600"
+                     alt="Abraza la Navidad con Uniguajira – ¡Hola!"
+                     style="display:block; width:100%; max-width:600px; height:auto; border:0;">
+              </td>
+            </tr>
+
+            <!-- 2. Franja personalizada: texto HTML sobre el fondo verde del regalo.
+                 Pensada para funcionar SIN media queries (Outlook iOS/Android las ignoran):
+                 el fondo usa "cover" (nunca se deforma) y el texto va sobre una placa
+                 verde semitransparente para que se lea aunque crezca la franja. -->
+            <tr>
+              <td class="franja" align="center" valign="middle" bgcolor="#1f3f2c" height="144"
+                  background="<?= imgBase ?>medio.jpg"
+                  style="background-color:#1f3f2c; background-image:url('<?= imgBase ?>medio.jpg'); background-repeat:no-repeat; background-position:center top; background-size:cover; padding:2px 9% 6px 9%;">
+
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td align="center" bgcolor="#1f3f2c"
+                        style="background-color:rgba(24,52,36,0.78); border-radius:14px; padding:7px 14px 9px 14px; font-family:'Poppins', 'Montserrat', 'Segoe UI', Arial, Helvetica, sans-serif; color:#fff3d7; text-align:center; font-size:16px; line-height:19px;">
+                      <span class="franja-txt" style="font-size:16px; line-height:19px; font-weight:bold; color:#fff3d7;"><?= nombreFuncionario ?></span><br>
+                      <span class="franja-txt" style="font-size:16px; line-height:19px; color:#fff3d7;">En esta ocasión, te invitamos a donar un regalo pensado especialmente para <strong><?= regalo ?></strong>.</span>
+                    </td>
+                  </tr>
+                </table>
+
+              </td>
+            </tr>
+
+            <!-- 3. Parte inferior del diseño -->
+            <tr>
+              <td style="padding:0; line-height:0; font-size:0;">
+                <img src="<?= imgBase ?>abajo_generico.jpg" width="600"
+                     alt="¡Hoy te invito a donar un regalo y despertar una sonrisa! Fecha límite: 4 de diciembre. Puntos de entrega: Dirección de Extensión y Proyección Social, Bloque Administrativo B Cristóbal Fonseca Siosi; Emisora institucional Uniguajira Estéreo, Calle 8 # 10-140."
+                     style="display:block; width:100%; max-width:600px; height:auto; border:0;">
+              </td>
+            </tr>
+
+          </table>
+
+          <!-- Pie en texto -->
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px;">
+            <tr>
+              <td align="center" style="padding:16px 20px; font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:17px; color:#888888;">
+                Dirección de Extensión y Proyección Social · Universidad de La Guajira<br>
+                Km 3 + 354 Vía Riohacha – Maicao, Riohacha, La Guajira
+              </td>
+            </tr>
+          </table>
+
+        </td>
+      </tr>
+    </table>
+
+  </body>
+</html>

@@ -42,8 +42,8 @@ El código lee las columnas **por posición**, no por nombre. Si se agrega, quit
 | Col | Encabezado | Uso | Ejemplo |
 |---|---|---|---|
 | A | Comunidad | Texto del correo | Jullamana |
-| B | NIÑO/A | Texto del correo | NOMBRE APELLIDO |
-| C | EDAD | Texto del correo | 1 AÑO / 7 |
+| B | NIÑO/A | Nombre del niño, **o el rango** si no hay niño asignado | NOMBRE APELLIDO / Niño de 1 a 3 años |
+| C | EDAD | **Define la plantilla:** con dato → niño asignado; vacía → sin niño (rango) | 1 AÑO / 7 / *(vacía)* |
 | D | GENERO | "una niña" / "un niño" | NIÑA / NIÑO (también F / M) |
 | E | FUNCIONARIO | Saludo | NOMBRE APELLIDO |
 | F | Correo | Destinatario | usuario@uniguajira.edu.co |
@@ -56,6 +56,15 @@ Los datos pueden venir en MAYÚSCULAS: el script los formatea antes de enviarlos
 
 > ⚠️ **Datos de menores de edad (Ley 1581 de 2012).** Nunca subas al repositorio la hoja, exportaciones CSV ni capturas con datos reales. Este repo es público.
 
+### Dos tipos de fila (desde 2026)
+
+| Tipo | Cómo se reconoce | Plantilla | Mensaje | Fecha límite |
+|---|---|---|---|---|
+| Con niño asignado | EDAD (C) con dato | `template.html` | "Mi nombre es *[niño]*. Soy una niña de 1 año y hago parte de la comunidad…" | 30 de noviembre |
+| Sin niño asignado | EDAD (C) vacía y rango en NIÑO/A (B) | `template_generico.html` | "En esta ocasión, te invitamos a donar un regalo pensado especialmente para un niño de 1 a 3 años." | 4 de diciembre |
+
+Si B y C están vacías, no se envía y en la columna I queda `SIN NIÑO NI RANGO DE EDAD`.
+
 ---
 
 ## Archivos
@@ -63,12 +72,14 @@ Los datos pueden venir en MAYÚSCULAS: el script los formatea antes de enviarlos
 | Archivo | Descripción |
 |---|---|
 | `Codigo.gs` | Script de Apps Script: configuración, envío masivo, envío por fila, agradecimiento y menú |
-| `template.html` | Plantilla de la invitación del año en curso |
+| `template.html` | Invitación **con niño asignado** (columna EDAD con dato) |
+| `template_generico.html` | Invitación **sin niño asignado**: se dona para un rango de edad (columna EDAD vacía) |
 | `img/2026/arriba.jpg` | Corte superior del diseño (logos, foto, título, moño, "¡Hola!") |
 | `img/2026/medio.jpg` | Fondo de la franja personalizada (verde del regalo) |
-| `img/2026/abajo.jpg` | Corte inferior (llamado a donar, fecha límite, puntos de entrega) |
+| `img/2026/abajo.jpg` | Corte inferior (llamado a donar, fecha límite 30 de noviembre, puntos de entrega) |
+| `img/2026/abajo_generico.jpg` | Igual a `abajo.jpg`, pero con fecha límite 4 de diciembre (para `template_generico.html`) |
+| `tools/generar_abajo_fecha.py` | Genera una versión de `abajo.jpg` con otra fecha límite |
 | `template_agradecimiento.html` | Correo de agradecimiento (diseño 2025; actualizarlo antes de usarlo) |
-| `template_blank.html` | Versión 2025 sin niño asignado. **No se usa desde 2026** |
 | `REGALA-SONRISAS.jpg`, `evidencias.jpg` | Imágenes de 2025 (invitación y agradecimiento) |
 
 ---
@@ -135,8 +146,19 @@ Si un año no hay diseño de Comunicaciones, el historial de git tiene dos versi
 
 El envío por fila **no revisa** la columna I: se puede repetir las veces que se necesite. La fecha de la columna I se sobrescribe con cada envío.
 
-### Masivo
-Usa **📨 Envíos → Enviar invitaciones pendientes (masivo)**, que pide confirmación antes de enviar.
+### Menú `📨 Envíos`
+
+| Opción | Qué hace |
+|---|---|
+| Enviar invitación de esta fila | Envía la invitación de la fila seleccionada (elige la plantilla según EDAD) |
+| Enviar recordatorio de esta fila | Igual, con el asunto `Recordatorio: …` |
+| Enviar invitaciones pendientes (masivo) | Ambos tipos, solo filas **sin fecha** en la columna I |
+| Recordatorio masivo: con niño asignado | Filas con EDAD y **sin nada en Medio** |
+| Recordatorio masivo: sin niño (por edad) | Filas con EDAD vacía y **sin nada en Medio** |
+
+Todas las opciones masivas piden confirmación antes de enviar. Los recordatorios usan la misma plantilla de cada tipo, con el prefijo `Recordatorio: ` en el asunto. Además, saltan las filas que ya recibieron un correo **hoy**: si una ejecución se corta, al relanzarla continúa sin repetir.
+
+### Masivo (invitaciones)
 
 Reglas del envío masivo:
 
@@ -185,6 +207,6 @@ Reglas del envío masivo:
 ## Pendientes conocidos
 
 - `template_agradecimiento.html` sigue con el diseño y los textos de 2025.
-- `template_blank.html` ya no se usa. Se puede eliminar o adaptar si vuelve a haber funcionarios sin niño asignado.
-- La fecha de la columna I no vence: no hay recordatorio automático para quienes no han donado.
+- La fecha de la columna I no vence para las invitaciones; los recordatorios se lanzan a mano desde el menú.
+- Si cambia una fecha límite, hay que regenerar la imagen inferior: `python3 tools/generar_abajo_fecha.py diseno_sin_textos.png "4 de diciembre" img/2026/abajo_generico.jpg`.
 - El repositorio cambió de nombre (`uniguajira_navidad_2025` → `uniguajira_navidad`). Verificar que `CONFIG.imgBase` use el nombre vigente.

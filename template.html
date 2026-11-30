@@ -7,8 +7,8 @@
     <style>
       @media only screen and (max-width: 480px) {
         .franja      { padding: 4px 13% 10px 13% !important; height: auto !important; }
-        .franja-nom  { font-size: 19px !important; line-height: 22px !important; }
-        .franja-txt  { font-size: 13px !important; line-height: 17px !important; padding-top: 6px !important; }
+        .franja-nom,
+        .franja-txt  { font-size: 15px !important; line-height: 19px !important; }
       }
     </style>
   </head>
@@ -51,12 +51,19 @@
                   background="<?= imgBase ?>medio.jpg"
                   style="background-color:#1f3f2c; background-image:url('<?= imgBase ?>medio.jpg'); background-repeat:no-repeat; background-position:center center; background-size:100% 100%; padding:6px 15% 16px 15%; height:122px; font-family:'Poppins', 'Montserrat', 'Segoe UI', Arial, Helvetica, sans-serif; color:#fff3d7; text-align:center;">
 
-                <div class="franja-nom" style="font-size:25px; line-height:28px; font-weight:bold; color:#fff3d7;">
+                <div class="franja-nom" style="font-size:21px; line-height:26px; font-weight:bold; color:#fff3d7;">
                   <?= nombreFuncionario ?>
                 </div>
 
-                <div class="franja-txt" style="font-size:16px; line-height:20px; color:#fff3d7; padding-top:8px;">
-                  Mi nombre es <strong><?= nombreNino ?></strong>.<br>
+                <div class="franja-txt" style="font-size:21px; line-height:26px; color:#fff3d7; padding-top:6px;">
+                  Mi nombre es
+                </div>
+
+                <div class="franja-nom" style="font-size:21px; line-height:26px; font-weight:bold; color:#fff3d7;">
+                  <?= nombreNino ?>
+                </div>
+
+                <div class="franja-txt" style="font-size:21px; line-height:26px; color:#fff3d7;">
                   Soy <?= descripcion ?> y hago parte de la comunidad <strong><?= comunidad ?></strong>.
                 </div>
 
